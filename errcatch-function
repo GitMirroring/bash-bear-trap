@@ -15,7 +15,7 @@
 
 # General purpose bash error handling setup
 # Exit on all errors. Print useful information.
-catcherr() { 
+errcatch() { 
     set -eE;
     trap 'echo "${BASH_COMMAND:+BASH_COMMAND=\"$BASH_COMMAND\" }
 ${FUNCNAME:+FUNCNAME=\"$FUNCNAME\" }${LINENO:+LINENO=\"$LINENO\"  }\$?=$?"' ERR
