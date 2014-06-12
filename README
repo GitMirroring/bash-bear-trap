@@ -1,14 +1,17 @@
-This program's main documentation is not here. It is in near the top of any of
-the bash script file(s) which sit next to this file. If there is an executable
-script in this repo, the documentation is also available by passing --help to
-the script/function.
+The main usage documentation is near the top of any bash script files which sit
+next to this file.
+
+Files ending in -function are for sourcing then calling as a function. Files
+without -function are exactly the same except they are for calling as a script.
+
+Patches and bugs are very welcome via gitlab.
+
+Questions, feedback, etc are very welcome via email to Ian Kelling
+<ian@iankelling.org>. I will add any useful questions, answers, etc. to this
+file. The scope/userbase of this project doesn't justify a mailing list, but if
+it ever did I would start a discourse instance category to act as a mailing list
+and forum.
 
 This program is also part of a collection of programs,
 https://gitlab.com/iankelling/bash-programs-by-ian, which are unrelated except
-a few small things like this file.
-
-For programs with 2 files named like foo and foo-function, they are the same but
-provide the flexibility of calling foo the script, or sourcing foo-function and
-calling foo the function.
-
-Patches, bugs, opinions are welcome via gitlab or email Ian Kelling <ian@iankelling.org>
+having the same author and being being bash programs.
