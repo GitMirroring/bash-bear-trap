@@ -17,6 +17,6 @@ errallow() {
     if [[ $1 ]]; then
         echo "errallow help: Undo the complimentary errcatch function."
     else
-        set +eE +o pipefail; trap ERR
+        set +E +o pipefail; trap ERR
     fi
 }
