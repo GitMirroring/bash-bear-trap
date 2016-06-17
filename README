@@ -1,12 +1,19 @@
-The main documentation is availiable via --help and near the top of any bash
-script files which sit next to this file.
+Functions to deal with errors in bash.
 
-Files ending in -function are for sourcing then calling as a function. Files
-without -function are exactly the same except they are for calling as a script.
+bash-trace: print stack trace (best bash stack trace ever).
+errcatch: on error, do stack trace ane exit
+errallow: undo errcatch
+errexit: exit and print stack trace
 
-Patches, bugs, and any feedback is very welcome via gitorious or email to
+the err* functions depend on bash-trace.
+
+
+For scripts which don't or hardly contains functions, this is usually sufficient:
+set -eE -o pipefail
+trap 'echo "$0:$LINENO:error: \"$BASH_COMMAND\" returned $?" >&2' ERR
+
+
+Related: see my bash script template repo.
+
+Patches, bugs, and any feedback is very welcome via email to
 Ian Kelling <ian@iankelling.org>.
-
-This program is also part of a collection of programs,
-https://gitorious.org/bash-programs-by-ian, which are unrelated except
-having the same author and being being bash programs.
