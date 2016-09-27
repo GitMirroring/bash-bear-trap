@@ -1,9 +1,9 @@
 Functions to deal with errors in bash
 
-bash-trace: print stack trace (best bash stack trace ever).
-errcatch: on error, do stack trace ane exit
+errcatch: set a trap on error to do bash-trace and exit
 errallow: undo errcatch
 errexit: exit and print stack trace
+bash-trace: print stack trace (best bash stack trace ever)
 
 the err* functions depend on bash-trace.
 
