@@ -13,6 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+
+# runs "${_errcatch_cleanup[@]}" for caller defined error handling.
+# While running that, we exit with set -e, no stack trace, as
+# err trap does not work within an error trap
+
 errcatch() {
     set -E; shopt -s extdebug
     _err-trap() {
@@ -21,6 +26,8 @@ errcatch() {
         set +x
         echo "${BASH_SOURCE[1]}:${BASH_LINENO[0]}:in \`$BASH_COMMAND' returned $err"
         bash-trace 2
+        set -e
+        "${_errcatch_cleanup[@]}"
         echo "$0: exiting with code $err"
         exit $err
     }
