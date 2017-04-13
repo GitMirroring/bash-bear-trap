@@ -11,6 +11,9 @@ For scripts without any nested function calls, this is usually sufficient:
 set -eE -o pipefail
 trap 'echo "$0:$LINENO:error: \"$BASH_COMMAND\" returned $?" >&2' ERR
 
+Cleanup commands or functions can be appended to the ERR trap after a
+semicolon within the single quotes.
+
 Related: see my bash script template repo, at https://iankelling.org/git.
 
 Please email me if you have a patches, bugs, feedback, or republish this
