@@ -1,5 +1,7 @@
 Functions to deal with errors in bash
 
+err: usually, just source this. contains the others and runs errcatch
+
 errcatch: set a trap on error to do bash-trace and exit
 errallow: undo errcatch
 errexit: exit and print stack trace

@@ -1,0 +1,10 @@
+#!/bin/bash
+
+x="$(readlink -f "$BASH_SOURCE")"; cd ${x%/*} # directory of this file
+
+cat <<'EOF' >err
+#!/bin/bash
+# this file was generated from gen-err and meant to be sourced
+EOF
+sed -r '/^ *(#|$)/d' *-function >>err
+echo errcatch >>err
