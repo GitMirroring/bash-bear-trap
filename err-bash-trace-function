@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2015 Ian Kelling
+# Copyright (C) 2018 Ian Kelling
 
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -17,7 +17,7 @@
 # shopt -s extdebug
 # Also note, setting extdebug in your .bashrc causes spam in bash 4.4.
 
-bash-trace() {
+err-bash-trace() {
     local -i argc_index=0 frame i start=${1:-1} max_indent=8 indent
     local source
     local extdebug=false

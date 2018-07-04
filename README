@@ -1,10 +1,11 @@
 Functions to deal with errors in bash
 
-err: usually, just source this. contains the others and runs errcatch
+err: usually, just copy and source this. contains the other files
 
-errcatch: set a trap on error to do bash-trace and exit
-errallow: undo errcatch
-errexit: exit and print stack trace
+
+err-catch: set a trap on error to do bash-trace and exit
+err-allow: undo errcatch
+err-exit: exit and print stack trace
 bash-trace: print stack trace (best bash stack trace ever)
 
 the err* functions depend on bash-trace.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright (C) 2015 Ian Kelling
+# Copyright (C) 2018 Ian Kelling
 
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -13,8 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-errexit() {
-    # usage: errexit [EXIT_CODE] [MESSAGE]
+err-exit() {
+    # usage: err-exit [EXIT_CODE] [MESSAGE]
     exec >&2
     code=1
     if [[ $@ ]]; then
@@ -28,7 +28,7 @@ errexit() {
         fi
     fi
     echo "${BASH_SOURCE[1]}:${BASH_LINENO[0]}"
-    bash-trace 2
+    err-bash-trace 2
     echo "$0: exiting with code $code"
     exit $err
 }
