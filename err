@@ -87,7 +87,7 @@ err-exit() {
 
   exec >&2
   code=1
-  if [[ $@ ]]; then
+  if [[ $* ]]; then
     if [[ ${1/[^0-9]/} == "$1" ]]; then
       code=$1
       if [[ $2 ]]; then
