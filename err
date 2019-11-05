@@ -1,18 +1,6 @@
 #!/bin/bash
-# Copyright 2018 Ian Kelling
-
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-
-# http://www.apache.org/licenses/LICENSE-2.0
-
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
+# Copyright (C) 2019 Ian Kelling
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 # Commentary: Bash stack trace and error handling functions. This file
 # is meant to be sourced. It loads some functions which you may want to
@@ -66,10 +54,17 @@ err-bash-trace() {
 # On error print stack trace and exit
 #
 # Globals:
-#   ${_errcatch_cleanup[@]}  Optional command & args that will run before exiting
+#   errcatch-cleanup  If set, this command will run just before exiting.
 #######################################
 err-catch() {
-  set -E; shopt -s extdebug
+  set -E;
+  # This condition avoids starting the bash debugger in the case that
+  # this is sourced from a startup file, and you use a login shell to
+  # run a command. Avoid doing that if you want function arguments in
+  # your trace.
+  if [[ $- != *c* ]] && ! shopt login_shell >/dev/null; then
+    shopt -s extdebug
+  fi
   _err-trap() {
     err=$?
     exec >&2
@@ -82,10 +77,9 @@ err-catch() {
       echo "$msg"
     fi
     set -e # err trap does not work within an error trap
-    # note :-: makes this compatible with set -u, assigns : if unset, but shellcheck
-    # doesn't understand that.
-    # shellcheck disable=SC2154
-    "${_errcatch_cleanup[@]:-:}"
+    if type -t errcatch-cleanup >/dev/null; then
+      errcatch-cleanup
+    fi
     echo "$0: exiting with status $err"
     exit $err
   }
