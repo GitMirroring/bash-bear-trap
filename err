@@ -154,7 +154,7 @@ err-catch-interactive() {
 
 
 #######################################
-# Undoes err-catch/err-catch-interactive
+# Undo err-catch/err-catch-interactive
 #######################################
 err-allow() {
   shopt -u extdebug
