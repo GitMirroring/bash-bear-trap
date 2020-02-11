@@ -1,2 +1,4 @@
-Todo: populate this readme even though
-the full manual is in the err file.
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Bash Error Handler. This is a single file library, read the top of it
+for documentation.
