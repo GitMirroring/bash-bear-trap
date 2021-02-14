@@ -36,6 +36,8 @@
 # outside of the subshell. Note, errexit + inherit_errexit doesn't have
 # any smarts around this either.
 
+if ! test "$BASH_VERSION"; then echo "error: shell is not bash" >&2; exit 1; fi
+
 #######################################
 # err-catch: Setup trap on ERR to print stack trace and exit (or return
 # if the shell is interactive). This is the most common use case so we
