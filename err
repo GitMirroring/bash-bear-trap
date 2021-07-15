@@ -157,8 +157,6 @@ err-exit() {
       break
     fi
     _var="${_cmdr%%[^a-zA-Z0-9_]*}"
-    # debug:
-    #echo var = $_var _cmdr = $_cmdr
     if [[ ! $_var || $_var == [0-9]* ]]; then
       continue
     fi
