@@ -158,7 +158,7 @@ err-exit() {
     _chars="${#_cmdr}"
     _cmdr="${_cmdr#*$}"
     _cmdr="${_cmdr#{}"
-    if [[ $_chars == ${#_cmdr} ]]; then
+    if (( _chars == ${#_cmdr} )); then
       break
     fi
     _var="${_cmdr%%[^a-zA-Z0-9_]*}"
@@ -172,7 +172,7 @@ err-exit() {
   if (( ${#_vars[@]} )); then
     set |& while read -r _l; do
              for _var in "${_vars[@]}"; do
-               if [[ $_l == $_var ]]; then
+               if [[ $_l == "$_var" ]]; then
                  printf "%s\n" "$_l" >&2
                fi
              done
