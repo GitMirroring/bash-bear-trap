@@ -131,13 +131,13 @@ err-allow() {
 err-exit() {
   # vars have _ prefix so that we can inspect existing set vars without
   # too much overwriting of them.
-  local _err=$? _pipestatus="${_pipestatus[*]}"
+  local _err=$? _pipestatus="${PIPESTATUS[*]}"
 
   # This has to come before most things or vars get changed
   local _msg="${BASH_SOURCE[1]}:${BASH_LINENO[0]}: \`$BASH_COMMAND' returned $_err"
   local _cmdr="$BASH_COMMAND" # command right. we chop of the left, keep the right.
 
-  if [[ $_pipestatus != "$_err" ]]; then
+  if [[ $_pipestatus && $_pipestatus != "$_err" ]]; then
     _msg+=", PIPESTATUS: $_pipestatus"
   fi
   set +x
