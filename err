@@ -66,6 +66,8 @@ if ! test "$BASH_VERSION"; then echo "error: shell is not bash" >&2; exit 1; fi
 #                    scripts on debian based systems.
 #
 #  err-cleanup       If set, this command will run just before exiting.
+#                    This does nothing in an interactive shell, I'm not
+#                    sure if I could make it work there.
 #
 #  _err_func_last    Used internally in err-bash-trace-interactive
 #
