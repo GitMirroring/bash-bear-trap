@@ -4,8 +4,8 @@
 #
 # Copyright (C) 2023 Free Software Foundation <sysadmin@fsf.org>
 #
-# This license is used because it is < 300 lines of code, as recommended
-# at https://www.gnu.org/licenses/license-recommendations.en.html.
+# Note: the FSF recommends copyleft licensing for programs > 300 lines, see
+# https://www.gnu.org/licenses/license-recommendations.en.html.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.

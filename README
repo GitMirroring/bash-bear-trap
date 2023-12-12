@@ -1,7 +1,14 @@
+Bash Bear Trap: error handling with stack traces.
+
 This is a small single file library. The documentation is in the
 comments.
 
-# Bash Bear Trap: error handling with stack traces.
+This was made by the the Free Software Foundation tech team. Please
+donate at https://www.fsf.org/ to help advance computer user freedom.
+
+Note: the FSF recommends copyleft licensing for programs > 300 lines, see
+https://www.gnu.org/licenses/license-recommendations.en.html.
+
 #
 # Copyright (C) 2023 Free Software Foundation <sysadmin@fsf.org>
 #
